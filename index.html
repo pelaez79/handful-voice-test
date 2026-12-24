@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handful — Voice Test</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 20px; background: #0f1512; color: #eef4ef; line-height: 1.5; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  h2 { font-size: 18px; margin-top: 28px; }
+  p.sub { color: #a9bcae; margin-top: 0; }
+  .card { background: #182219; border: 1px solid #2a3d2e; border-radius: 14px; padding: 16px; margin: 14px 0; }
+  .phrase { font-size: 17px; font-style: italic; }
+  .num { display: inline-block; background: #2e7d46; color: #fff; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-style: normal; font-weight: 700; margin-right: 8px; }
+  button { background: #2e7d46; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  button.secondary { background: #243528; }
+  select, textarea, input[type=text] { width: 100%; background: #10160f; color: #eef4ef; border: 1px solid #2a3d2e; border-radius: 10px; padding: 10px; font-size: 15px; margin: 6px 0 12px; }
+  textarea { min-height: 70px; }
+  #live { min-height: 28px; color: #ffd97a; font-size: 17px; }
+  .heard { color: #9fd3a8; font-size: 15px; white-space: pre-wrap; }
+  label { font-weight: 600; display: block; margin-top: 14px; }
+  .radio label { font-weight: 400; display: block; margin: 4px 0; }
+  .small { font-size: 13px; color: #a9bcae; }
+  #status { color: #ffd97a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎙️ Handful — Voice Test</h1>
+  <p class="sub">2 minutes. No install. Help us decide if talking should be Handful's next big feature.</p>
+
+  <div class="card">
+    <label for="lang" style="margin-top:0">Dictation language</label>
+    <select id="lang">
+      <option value="en-US">English (US)</option>
+      <option value="es-ES">Español</option>
+    </select>
+    <p>Tap the microphone, read a phrase out loud, and check what your phone understood. Do all 5 if you can.</p>
+    <button id="mic">🎤 Start dictation</button>
+    <p id="status"></p>
+    <p id="live"></p>
+    <div class="heard" id="heard"></div>
+  </div>
+
+  <h2>Read these out loud</h2>
+  <div class="card"><p class="phrase"><span class="num">1</span>"I had 150 grams of grilled chicken, 200 grams of rice, and a salad for lunch."</p></div>
+  <div class="card"><p class="phrase"><span class="num">2</span>"For breakfast I ate two eggs, a slice of toast, and coffee with milk."</p></div>
+  <div class="card"><p class="phrase"><span class="num">3</span>"Snack: one apple and a handful of almonds."</p></div>
+  <div class="card"><p class="phrase"><span class="num">4</span>"Hi, I'm Alex. I'm 34 years old, I'm 5 foot 9, I weigh 182 pounds, and I want to lose weight. I'm vegan, so please make all my meal suggestions plant-based."</p>
+    <p class="small">En español, si prefieres: "Almorcé 150 gramos de pollo a la plancha, 200 gramos de arroz y una ensalada" y "Hola, soy Alex, tengo 34 años, mido uno setenta y cinco, peso ochenta y dos kilos y quiero bajar de peso. Soy vegano, así que quiero que todas mis comidas sean a base de plantas."</p>
+  </div>
+
+  <div class="card"><p class="phrase"><span class="num">5</span>"This morning I weighed 182 pounds and my waist measured 34 inches."</p>
+    <p class="small">En español: "Esta mañana pesé ochenta y dos kilos y mi cintura midió ochenta y seis centímetros."</p>
+  </div>
+
+  <h2>5 quick questions</h2>
+  <div class="card">
+    <label>1. Would you log your meals by voice every day?</label>
+    <div class="radio">
+      <label><input type="radio" name="q1" value="Yes"> Yes</label>
+      <label><input type="radio" name="q1" value="Sometimes"> Sometimes</label>
+      <label><input type="radio" name="q1" value="No"> No</label>
+    </div>
+    <label>2. Would you rather do your initial sign-up by speaking (like phrase 4) instead of filling a form?</label>
+    <div class="radio">
+      <label><input type="radio" name="q2" value="Yes"> Yes</label>
+      <label><input type="radio" name="q2" value="No"> No</label>
+      <label><input type="radio" name="q2" value="Don't care"> Don't care</label>
+    </div>
+    <label>3. What would stop you from using voice logging?</label>
+    <div class="radio">
+      <label><input type="radio" name="q3" value="Errors"> It misunderstanding me</label>
+      <label><input type="radio" name="q3" value="Privacy"> Privacy</label>
+      <label><input type="radio" name="q3" value="Awkward"> Feeling awkward speaking aloud</label>
+      <label><input type="radio" name="q3" value="Nothing"> Nothing</label>
+      <label><input type="radio" name="q3" value="Other"> Other</label>
+    </div>
+    <label>4. Should voice be free or part of the paid plan?</label>
+    <div class="radio">
+      <label><input type="radio" name="q4" value="Free"> Free</label>
+      <label><input type="radio" name="q4" value="Paid fine"> Paid is fine</label>
+      <label><input type="radio" name="q4" value="Paid if great"> Paid only if it works really well</label>
+    </div>
+    <label>5. What's the first thing you would dictate?</label>
+    <input type="text" id="q5" placeholder="One line">
+    <label>Your phone model (optional, helps us spot recognition issues)</label>
+    <input type="text" id="device" placeholder="e.g. Galaxy A15, Pixel 8, iPhone 13">
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Send us your results</h2>
+    <p>Tap the button — it puts your dictation and answers in one text. Copy it and paste it wherever you came from (Reddit comment, DM, or email).</p>
+    <button id="build">Build my results text</button>
+    <textarea id="results" readonly placeholder="Your results will appear here"></textarea>
+    <button id="copy" class="secondary">Copy results</button>
+    <p class="small">Nothing is uploaded by this page. Your voice is processed by your phone's browser speech service; the text only leaves your phone if you copy and send it. Thank you! 🙏</p>
+  </div>
+</div>
+<script>
+  var heardEl = document.getElementById('heard');
+  var liveEl = document.getElementById('live');
+  var statusEl = document.getElementById('status');
+  var micBtn = document.getElementById('mic');
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+  if (!SR) {
+    statusEl.textContent = '⚠️ This browser does not support voice dictation. Please try Chrome on Android. You can still answer the questions below.';
+    micBtn.disabled = true;
+  } else {
+    rec = new SR();
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = function (e) {
+      var interim = '', finalTxt = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalTxt += e.results[i][0].transcript;
+        else interim += e.results[i][0].transcript;
+      }
+      if (finalTxt) {
+        var div = document.createElement('div');
+        div.textContent = '✓ ' + finalTxt.trim();
+        heardEl.appendChild(div);
+      }
+      liveEl.textContent = interim;
+    };
+    rec.onend = function () { listening = false; micBtn.textContent = '🎤 Start dictation'; liveEl.textContent = ''; };
+    rec.onerror = function (e) { statusEl.textContent = 'Microphone error: ' + e.error + '. Check the mic permission and try again.'; };
+  }
+  micBtn.addEventListener('click', function () {
+    if (!rec) return;
+    if (listening) { rec.stop(); return; }
+    rec.lang = document.getElementById('lang').value;
+    statusEl.textContent = '';
+    try { rec.start(); listening = true; micBtn.textContent = '⏹ Stop'; } catch (err) {}
+  });
+  function val(name) { var el = document.querySelector('input[name=' + name + ']:checked'); return el ? el.value : '(no answer)'; }
+  document.getElementById('build').addEventListener('click', function () {
+    var lines = [];
+    lines.push('HANDIFUL VOICE TEST RESULTS');
+    lines.push('Device: ' + (document.getElementById('device').value || '(not given)'));
+    lines.push('Language: ' + document.getElementById('lang').value);
+    lines.push('--- What my phone understood ---');
+    lines.push(heardEl.textContent.trim() || '(no dictation captured)');
+    lines.push('--- Answers ---');
+    lines.push('1. Daily voice logging: ' + val('q1'));
+    lines.push('2. Sign-up by voice: ' + val('q2'));
+    lines.push('3. What would stop me: ' + val('q3'));
+    lines.push('4. Free or paid: ' + val('q4'));
+    lines.push('5. First thing I would dictate: ' + (document.getElementById('q5').value || '(blank)'));
+    document.getElementById('results').value = lines.join('\n');
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var t = document.getElementById('results');
+    t.select();
+    if (navigator.clipboard) { navigator.clipboard.writeText(t.value); }
+    else { document.execCommand('copy'); }
+    statusEl.textContent = 'Copied — thanks! Now paste it back to us.';
+  });
+</script>
+</body>
+</html>
